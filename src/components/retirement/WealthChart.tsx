@@ -56,10 +56,10 @@ export function WealthChart({ wealthTimeline, retirementAge }: WealthChartProps)
         <CardTitle>กราฟแสดงการสะสมทรัพย์สิน (Wealth Accumulation)</CardTitle>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className="min-h-[450px] w-full">
+        <ChartContainer config={chartConfig} className="min-h-[350px] sm:min-h-[450px] w-full">
           <LineChart
             data={wealthTimeline}
-            margin={{ top: 30, right: 30, left: 10, bottom: 20 }}
+            margin={{ top: 30, right: 5, left: 0, bottom: 20 }}
           >
             <CartesianGrid strokeDasharray="3 3" className="stroke-border opacity-50" />
             <XAxis
@@ -84,10 +84,10 @@ export function WealthChart({ wealthTimeline, retirementAge }: WealthChartProps)
                 value: 'ทรัพย์สิน (บาท)',
                 angle: -90,
                 position: 'insideLeft',
-                style: { fontSize: '14px', fontWeight: 500 }
+                style: { fontSize: '12px', fontWeight: 500 }
               }}
-              tick={{ fontSize: 12 }}
-              width={70}
+              tick={{ fontSize: 11 }}
+              width={60}
               className="text-muted-foreground"
             />
             <ChartTooltip

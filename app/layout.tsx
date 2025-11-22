@@ -26,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="th">
+    <html lang="th" suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#10b981" />
@@ -36,16 +36,23 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
       </head>
       <body className="antialiased">
-        {/* Skip links for keyboard navigation (WCAG 2.4.1) */}
-        <SkipLink href="#main-content">Skip to main content</SkipLink>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {/* Skip links for keyboard navigation (WCAG 2.4.1) */}
+          <SkipLink href="#main-content">Skip to main content</SkipLink>
 
-        {/* Accessibility context provider */}
-        <AccessibilityProvider>
-          {/* Top navigation bar */}
-          <TopNav />
+          {/* Accessibility context provider */}
+          <AccessibilityProvider>
+            {/* Top navigation bar */}
+            <TopNav />
 
-          {children}
-        </AccessibilityProvider>
+            {children}
+          </AccessibilityProvider>
+        </ThemeProvider>
 
         {/* Service Worker Registration */}
         <Script id="sw-registration" strategy="afterInteractive">

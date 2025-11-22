@@ -120,9 +120,9 @@ export function OptimizationTips({
                   className={cn(
                     'p-4 rounded-lg border-2 transition-colors',
                     `priority-${tip.priority}`,
-                    tip.priority === 'high' && 'border-red-200 bg-red-50',
-                    tip.priority === 'medium' && 'border-yellow-200 bg-yellow-50',
-                    tip.priority === 'low' && 'border-gray-200 bg-gray-50'
+                    tip.priority === 'high' && 'border-destructive/50 bg-destructive/10',
+                    tip.priority === 'medium' && 'border-yellow-500/50 bg-yellow-500/10 dark:border-yellow-600/50 dark:bg-yellow-600/10',
+                    tip.priority === 'low' && 'border-border bg-muted/50'
                   )}
                   role="listitem"
                 >
@@ -159,7 +159,7 @@ export function OptimizationTips({
                         <div>
                           <p className="text-muted-foreground">ประหยัดภาษี:</p>
                           <p
-                            className="font-semibold text-green-600"
+                            className="font-semibold text-green-600 dark:text-green-400"
                             data-testid="potential-saving"
                           >
                             {formatCurrency(tip.potentialSaving)}
