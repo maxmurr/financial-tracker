@@ -7,10 +7,12 @@ import { SkipLink } from "@/src/components/ui/SkipLink";
 import { TopNav } from "@/src/components/ui/TopNav";
 import { AccessibilityProvider } from "@/src/contexts/AccessibilityContext";
 import { ThemeProvider } from "@/src/components/theme-provider";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "Financial & Tax Planner",
-  description: "All-in-one financial tracking, tax optimization, and retirement planning tool",
+  description:
+    "All-in-one financial tracking, tax optimization, and retirement planning tool",
   manifest: "/manifest.json",
   themeColor: "#10b981",
   appleWebApp: {
@@ -33,9 +35,13 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="FinTracker" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, maximum-scale=5"
+        />
       </head>
       <body className="antialiased">
+        <Analytics />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
