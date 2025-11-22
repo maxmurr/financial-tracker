@@ -1,50 +1,124 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Financial Tracker Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Privacy-First
+**All data remains client-side only**
+- No external APIs or third-party services for data storage
+- No analytics, telemetry, or tracking
+- No user accounts or authentication systems required
+- Financial data never leaves the user's device
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Offline-First
+**Application must function without internet connectivity**
+- Use IndexedDB for persistent local storage
+- All features must work offline
+- Service workers for offline capability
+- No external dependencies for core functionality
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Mobile-First
+**Responsive design for all screen sizes**
+- Touch-friendly UI components
+- Mobile breakpoints defined first, scale up to desktop
+- Progressive enhancement approach
+- Accessible on all devices
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Test-First Development (NON-NEGOTIABLE)
+**TDD mandatory for all features**
+- Tests written → User approved → Tests fail → Implementation begins
+- Red-Green-Refactor cycle strictly enforced
+- No feature merges without passing tests
+- Unit tests for business logic, E2E tests for critical user flows
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Type Safety
+**TypeScript strict mode enforced**
+- No `any` types without explicit justification
+- All props, functions, and data structures fully typed
+- Compile-time errors preferred over runtime errors
+- Type definitions for all external data
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technology Stack
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Required Technologies
+- **Framework**: Next.js 16 with TypeScript
+- **Build Mode**: Static Site Generation (`output: 'export'`)
+- **Styling**: CSS Modules or Tailwind CSS (decision deferred to feature specs)
+- **Storage**: IndexedDB (with fallback to localStorage)
+- **Deployment**: Vercel
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Dependency Policy
+- Minimize external dependencies
+- Each dependency must be justified
+- Prefer standard web APIs over libraries
+- Regular dependency audits for security
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+
+### TDD Process
+1. Write failing test that defines expected behavior
+2. Get user approval for test coverage
+3. Verify test fails
+4. Implement minimum code to pass test
+5. Refactor while keeping tests green
+6. Repeat
+
+### Testing Requirements
+- **Unit Tests**: All business logic (calculations, data transformations, validation)
+- **Integration Tests**: Component interactions, storage operations
+- **E2E Tests**: Critical user flows (add transaction, view summary, export data)
+- **Coverage Goal**: >80% for business logic
+
+### Code Quality
+- ESLint and Prettier enforced
+- TypeScript strict mode enabled
+- Meaningful component and function names
+- Comments only where logic isn't self-evident
+
+## Performance & Accessibility
+
+### Performance Standards
+- First Contentful Paint < 1.5s
+- Time to Interactive < 3s
+- Lighthouse Performance score > 90
+- Bundle size monitored and minimized
+
+### Accessibility Requirements
+- WCAG 2.1 AA compliance minimum
+- Keyboard navigation support
+- Screen reader compatible
+- Sufficient color contrast ratios
+
+## Security & Privacy
+
+### Data Security
+- All data encrypted at rest (IndexedDB encryption)
+- No data transmission to external servers
+- Export functionality uses client-side generation only
+- Clear data deletion capability
+
+### Privacy Guarantees
+- No cookies except for essential functionality
+- No fingerprinting or tracking
+- User data sovereignty - complete control
+- Privacy policy transparency
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+**Constitution Authority**
+- This constitution supersedes all other development practices
+- All feature specifications must align with these principles
+- All pull requests must verify constitutional compliance
+- Deviations require explicit documentation and approval
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Amendment Process**
+- Amendments require clear justification
+- Must update all dependent templates and documentation
+- Version tracking mandatory
+
+**Compliance Verification**
+- Every PR checklist includes constitution compliance
+- CI/CD pipeline enforces testing requirements
+- TypeScript strict mode enforced via `tsconfig.json`
+- Lighthouse CI for performance gates
+
+**Version**: 1.0.0 | **Ratified**: 2025-11-22 | **Last Amended**: 2025-11-22

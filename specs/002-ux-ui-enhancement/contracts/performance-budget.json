@@ -1,0 +1,358 @@
+{
+  "$schema": "https://json.schemastore.org/lhci.json",
+  "description": "Performance budgets and Lighthouse CI configuration for UX/UI enhancements",
+  "version": "1.0.0",
+  "budgets": [
+    {
+      "path": "/*",
+      "comment": "All pages must meet these performance budgets",
+      "timings": [
+        {
+          "metric": "first-contentful-paint",
+          "budget": 2000,
+          "tolerance": 100,
+          "comment": "FCP must be under 2 seconds"
+        },
+        {
+          "metric": "largest-contentful-paint",
+          "budget": 2500,
+          "tolerance": 200,
+          "comment": "LCP must be under 2.5 seconds for good Core Web Vitals"
+        },
+        {
+          "metric": "cumulative-layout-shift",
+          "budget": 0.1,
+          "tolerance": 0.05,
+          "comment": "CLS must be under 0.1 (good threshold)"
+        },
+        {
+          "metric": "total-blocking-time",
+          "budget": 300,
+          "tolerance": 50,
+          "comment": "TBT should be under 300ms"
+        },
+        {
+          "metric": "speed-index",
+          "budget": 3000,
+          "tolerance": 200,
+          "comment": "Speed Index under 3 seconds"
+        }
+      ],
+      "resourceSizes": [
+        {
+          "resourceType": "script",
+          "budget": 300,
+          "comment": "JavaScript bundle size (KB)"
+        },
+        {
+          "resourceType": "stylesheet",
+          "budget": 50,
+          "comment": "CSS bundle size (KB)"
+        },
+        {
+          "resourceType": "font",
+          "budget": 100,
+          "comment": "Font files size (KB) - includes Thai fonts"
+        },
+        {
+          "resourceType": "image",
+          "budget": 200,
+          "comment": "Total image size (KB)"
+        },
+        {
+          "resourceType": "total",
+          "budget": 500,
+          "comment": "Total page weight (KB)"
+        }
+      ],
+      "resourceCounts": [
+        {
+          "resourceType": "third-party",
+          "budget": 0,
+          "comment": "No third-party scripts allowed (privacy-first)"
+        },
+        {
+          "resourceType": "total",
+          "budget": 50,
+          "comment": "Total resource count"
+        }
+      ]
+    },
+    {
+      "path": "/cash-flow",
+      "comment": "Cash Flow page specific budgets",
+      "resourceSizes": [
+        {
+          "resourceType": "script",
+          "budget": 350,
+          "comment": "Higher budget for Recharts visualization"
+        }
+      ]
+    },
+    {
+      "path": "/tax-planner",
+      "comment": "Tax Planner page specific budgets",
+      "resourceSizes": [
+        {
+          "resourceType": "script",
+          "budget": 350,
+          "comment": "Higher budget for tax calculations and charts"
+        }
+      ]
+    },
+    {
+      "path": "/retirement",
+      "comment": "Retirement page specific budgets",
+      "resourceSizes": [
+        {
+          "resourceType": "script",
+          "budget": 350,
+          "comment": "Higher budget for retirement projections and charts"
+        }
+      ]
+    }
+  ],
+  "lighthouse": {
+    "categories": {
+      "performance": {
+        "minScore": 0.9,
+        "comment": "Performance score must be 90 or higher"
+      },
+      "accessibility": {
+        "minScore": 0.95,
+        "comment": "Accessibility score must be 95 or higher (WCAG 2.1 AA)"
+      },
+      "best-practices": {
+        "minScore": 0.9,
+        "comment": "Best Practices score must be 90 or higher"
+      },
+      "seo": {
+        "minScore": 0.9,
+        "comment": "SEO score must be 90 or higher"
+      },
+      "pwa": {
+        "minScore": 0.8,
+        "comment": "PWA score (offline-first requirement)"
+      }
+    },
+    "audits": {
+      "comment": "Specific audit thresholds",
+      "first-contentful-paint": {
+        "maxNumericValue": 2000,
+        "severity": "error"
+      },
+      "largest-contentful-paint": {
+        "maxNumericValue": 2500,
+        "severity": "error"
+      },
+      "cumulative-layout-shift": {
+        "maxNumericValue": 0.1,
+        "severity": "error",
+        "comment": "Font loading must not cause layout shift"
+      },
+      "total-blocking-time": {
+        "maxNumericValue": 300,
+        "severity": "error"
+      },
+      "interactive": {
+        "maxNumericValue": 3800,
+        "severity": "warning"
+      },
+      "color-contrast": {
+        "severity": "error",
+        "comment": "WCAG 2.1 AA requires 4.5:1 for normal text, 3:1 for large text"
+      },
+      "document-title": {
+        "severity": "error"
+      },
+      "html-has-lang": {
+        "severity": "error",
+        "comment": "Must have lang='th' for Thai content"
+      },
+      "meta-viewport": {
+        "severity": "error",
+        "comment": "Viewport meta tag required for responsive design"
+      },
+      "label": {
+        "severity": "error",
+        "comment": "All form inputs must have associated labels"
+      },
+      "link-name": {
+        "severity": "error",
+        "comment": "All links must have accessible names"
+      },
+      "button-name": {
+        "severity": "error",
+        "comment": "All buttons must have accessible names"
+      },
+      "aria-valid-attr": {
+        "severity": "error"
+      },
+      "aria-valid-attr-value": {
+        "severity": "error"
+      },
+      "aria-allowed-attr": {
+        "severity": "error"
+      },
+      "list": {
+        "severity": "error"
+      },
+      "listitem": {
+        "severity": "error"
+      },
+      "heading-order": {
+        "severity": "error",
+        "comment": "Heading levels should not be skipped"
+      },
+      "tabindex": {
+        "severity": "error",
+        "comment": "Avoid tabindex > 0"
+      },
+      "bypass": {
+        "severity": "error",
+        "comment": "Skip links required for keyboard navigation"
+      },
+      "focus-visible": {
+        "severity": "error",
+        "comment": "Focus indicators must be visible"
+      },
+      "target-size": {
+        "severity": "warning",
+        "comment": "Touch targets should be 44x44px minimum"
+      },
+      "font-size": {
+        "severity": "warning",
+        "comment": "Mobile input fonts should be >=16px to prevent zoom"
+      },
+      "uses-responsive-images": {
+        "severity": "warning"
+      },
+      "modern-image-formats": {
+        "severity": "info"
+      },
+      "render-blocking-resources": {
+        "maxNumericValue": 100,
+        "severity": "warning"
+      },
+      "unused-javascript": {
+        "maxNumericValue": 20,
+        "severity": "warning",
+        "comment": "Maximum 20KB of unused JavaScript"
+      },
+      "unused-css-rules": {
+        "maxNumericValue": 10,
+        "severity": "warning",
+        "comment": "Maximum 10KB of unused CSS"
+      },
+      "uses-long-cache-ttl": {
+        "severity": "info"
+      },
+      "offscreen-images": {
+        "severity": "warning",
+        "comment": "Images below fold should be lazy loaded"
+      },
+      "preload-fonts": {
+        "severity": "warning",
+        "comment": "Critical fonts should be preloaded"
+      },
+      "font-display": {
+        "severity": "error",
+        "comment": "Fonts must use font-display: swap"
+      },
+      "service-worker": {
+        "severity": "warning",
+        "comment": "Service worker required for offline-first"
+      },
+      "offline-start-url": {
+        "severity": "info"
+      },
+      "works-offline": {
+        "severity": "info"
+      }
+    }
+  },
+  "ci": {
+    "comment": "Lighthouse CI configuration for automated testing",
+    "collect": {
+      "numberOfRuns": 3,
+      "url": [
+        "http://localhost:3000",
+        "http://localhost:3000/cash-flow",
+        "http://localhost:3000/tax-planner",
+        "http://localhost:3000/retirement"
+      ],
+      "settings": {
+        "preset": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "cpuSlowdownMultiplier": 4,
+          "comment": "Simulates 3G Fast connection with mobile CPU"
+        }
+      }
+    },
+    "assert": {
+      "preset": "lighthouse:no-pwa",
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": ".*",
+          "assertions": {
+            "categories:performance": ["error", {"minScore": 0.9}],
+            "categories:accessibility": ["error", {"minScore": 0.95}],
+            "categories:best-practices": ["error", {"minScore": 0.9}],
+            "categories:seo": ["warn", {"minScore": 0.9}]
+          }
+        }
+      ]
+    },
+    "upload": {
+      "target": "temporary-public-storage",
+      "comment": "Upload results to Lighthouse CI server (if configured)"
+    }
+  },
+  "monitoring": {
+    "comment": "Performance monitoring thresholds for production",
+    "realUserMetrics": {
+      "FCP": {
+        "p50": 1500,
+        "p75": 2000,
+        "p95": 3000,
+        "comment": "First Contentful Paint percentiles (ms)"
+      },
+      "LCP": {
+        "p50": 2000,
+        "p75": 2500,
+        "p95": 4000,
+        "comment": "Largest Contentful Paint percentiles (ms)"
+      },
+      "FID": {
+        "p50": 50,
+        "p75": 100,
+        "p95": 300,
+        "comment": "First Input Delay percentiles (ms)"
+      },
+      "CLS": {
+        "p50": 0.05,
+        "p75": 0.1,
+        "p95": 0.25,
+        "comment": "Cumulative Layout Shift percentiles"
+      },
+      "TTFB": {
+        "p50": 200,
+        "p75": 500,
+        "p95": 1000,
+        "comment": "Time to First Byte percentiles (ms)"
+      }
+    },
+    "errorBudgets": {
+      "javascriptErrors": {
+        "rate": 0.01,
+        "comment": "Less than 1% of sessions should have JS errors"
+      },
+      "slowPageLoads": {
+        "rate": 0.05,
+        "comment": "Less than 5% of page loads should exceed LCP threshold"
+      }
+    }
+  }
+}

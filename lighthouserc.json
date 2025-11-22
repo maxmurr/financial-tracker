@@ -1,0 +1,54 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "pnpm run start",
+      "startServerReadyPattern": "ready on",
+      "url": [
+        "http://localhost:3000",
+        "http://localhost:3000/cash-flow",
+        "http://localhost:3000/tax-planner",
+        "http://localhost:3000/retirement"
+      ],
+      "numberOfRuns": 3
+    },
+    "assert": {
+      "preset": "lighthouse:no-pwa",
+      "assertions": {
+        "categories:performance": ["error", {"minScore": 0.9}],
+        "categories:accessibility": ["error", {"minScore": 0.95}],
+        "categories:best-practices": ["error", {"minScore": 0.9}],
+        "categories:seo": ["warn", {"minScore": 0.9}],
+
+        "first-contentful-paint": ["error", {"maxNumericValue": 2000}],
+        "largest-contentful-paint": ["error", {"maxNumericValue": 2500}],
+        "cumulative-layout-shift": ["error", {"maxNumericValue": 0.1}],
+        "total-blocking-time": ["error", {"maxNumericValue": 300}],
+        "speed-index": ["warn", {"maxNumericValue": 3000}],
+
+        "color-contrast": "error",
+        "document-title": "error",
+        "html-has-lang": "error",
+        "meta-viewport": "error",
+        "label": "error",
+        "link-name": "error",
+        "button-name": "error",
+        "aria-valid-attr": "error",
+        "aria-allowed-attr": "error",
+        "list": "error",
+        "listitem": "error",
+        "heading-order": "error",
+        "tabindex": "error",
+        "focus-visible": "error",
+        "aria-required-attr": "error",
+        "aria-roles": "error",
+        "image-alt": "error",
+        "input-image-alt": "error",
+        "form-field-multiple-labels": "error",
+        "duplicate-id-aria": "error"
+      }
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}

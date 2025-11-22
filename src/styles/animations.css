@@ -1,0 +1,115 @@
+/* T007: Animations stylesheet with reduced-motion support */
+
+@layer utilities {
+  /* Fade in animation */
+  .animate-fade-in {
+    animation: fadeIn 200ms ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Slide up animation */
+  .animate-slide-up {
+    animation: slideUp 200ms ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Scale animation */
+  .animate-scale {
+    animation: scale 150ms ease-out;
+  }
+
+  @keyframes scale {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in,
+    .animate-slide-up,
+    .animate-scale {
+      animation: none;
+    }
+  }
+}
+
+@layer components {
+  /* Smooth transform transitions */
+  .smooth-transform {
+    transition: transform 200ms ease-out, opacity 200ms ease-out;
+    will-change: transform, opacity;
+  }
+
+  /* Button hover animation */
+  .btn-animated {
+    transition: transform 150ms ease-out;
+  }
+
+  .btn-animated:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-animated:active {
+    transform: translateY(0);
+  }
+
+  /* Remove will-change when not animating to save memory */
+  .smooth-transform:not(:hover):not(:focus):not(:active) {
+    will-change: auto;
+  }
+
+  /* Respect prefers-reduced-motion for transitions */
+  @media (prefers-reduced-motion: reduce) {
+    .smooth-transform,
+    .btn-animated {
+      transition: none;
+      will-change: auto;
+    }
+
+    .btn-animated:hover {
+      transform: none;
+    }
+  }
+}
+
+/* Skip link animation */
+@layer base {
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    z-index: 999;
+  }
+
+  .skip-link:focus-visible {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 9999;
+  }
+}
